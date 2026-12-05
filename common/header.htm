@@ -45,8 +45,8 @@
 	<link rel="stylesheet" href="{$_G['style']['styleimgdir']}/mdui.css?{VERHASH}" type="text/css" media="all">
 	<script type="module" src="{$_G['style']['styleimgdir']}/mdui.global.js?{VERHASH}"></script>
 	<!--{/if}-->
-	<!-- 图标字体：本地 CSS 提供类名定义并作为兜底；外部来源由加载器引用，失败自动重试（最多 10 次），成功后不再重复请求 -->
-	<link rel="stylesheet" href="{$_G['style']['styleimgdir']}/icons/material-icons.css?{VERHASH}" type="text/css" media="all">
+	<!-- 图标字体：类名样式始终加载；本地字体只在 mdui_icons=local 或外部来源重试失败后加载，正常成功时不请求本地字体 -->
+	<link rel="stylesheet" href="{$_G['style']['styleimgdir']}/icons/material-icons-base.css?{VERHASH}" type="text/css" media="all">
 	<!--{eval $mdui_icon_css = '';}-->
 	<!--{if $_G['style']['mdui_icons'] == 'unpkg' || $_G['style']['mdui_icons'] == 'cdn'}-->
 		<!--{eval $mdui_icon_css = 'https://unpkg.com/material-icons@1.13.14/iconfont/material-icons.css';}-->
@@ -59,11 +59,13 @@
 	<!--{elseif substr($_G['style']['mdui_icons'], 0, 8) == 'https://'}-->
 		<!--{eval $mdui_icon_css = $_G['style']['mdui_icons'];}-->
 	<!--{elseif $_G['style']['mdui_icons'] != 'local'}-->
-		<!--{eval $mdui_icon_css = 'https://fonts.googleapis.com/icon?family=Material+Icons&display=block';}-->
+		<!--{eval $mdui_icon_css = 'https://gstatic.aby.pub/icon?family=Material+Icons&display=block';}-->
 	<!--{/if}-->
-	<!--{if $mdui_icon_css}-->
+	<!--{if $_G['style']['mdui_icons'] == 'local'}-->
+	<link rel="stylesheet" href="{$_G['style']['styleimgdir']}/icons/material-icons.css?{VERHASH}" type="text/css" media="all">
+	<!--{elseif $mdui_icon_css}-->
 	<!--{eval $mdui_icon_css_attr = htmlspecialchars($mdui_icon_css, ENT_QUOTES);}-->
-	<script src="{$_G['style']['styleimgdir']}/icons/icon-font-loader.js?{VERHASH}" data-css="$mdui_icon_css_attr"></script>
+	<script src="{$_G['style']['styleimgdir']}/icons/icon-font-loader.js?{VERHASH}" data-css="$mdui_icon_css_attr" data-local="{$_G['style']['styleimgdir']}/icons/material-icons.css?{VERHASH}"></script>
 	<!--{/if}-->
 	<link rel="stylesheet" href="{$_G['style']['styleimgdir']}/style.css?{VERHASH}" type="text/css" media="all">
 	<script src="{STATICURL}js/mobile/jquery.min.js?{VERHASH}"></script>

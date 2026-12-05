@@ -73,6 +73,7 @@ const required = [
 	'static/mdui.css',
 	'static/mdui.global.js',
 	'static/icons/material-icons.css',
+	'static/icons/material-icons-base.css',
 	'static/icons/material-icons.woff2',
 ];
 for (const f of required) {
@@ -100,7 +101,7 @@ check('styleimgdir 指向本模板 static', dir === 'template/MDUI/static', dir)
 
 // 4. header 引用的文件名必须和 sync-assets.js 同步的一致
 const header = readFileSync(join(root, 'touch/common/header.htm'), 'utf8');
-for (const asset of ['mdui.css', 'mdui.global.js', 'icons/material-icons.css', 'style.css']) {
+for (const asset of ['mdui.css', 'mdui.global.js', 'icons/material-icons-base.css', 'icons/material-icons.css', 'style.css']) {
 	check(`header 引用了 ${asset}`, header.includes(asset));
 }
 

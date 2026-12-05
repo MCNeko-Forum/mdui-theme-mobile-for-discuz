@@ -113,7 +113,7 @@
 
 | 变量值             | 资源来源                              |
 | --------------- | --------------------------------- |
-| `google`        | Google Fonts 的 Material Icons，默认且推荐 |
+| `google`        | Google Fonts 的 Material Icons，默认走 `gstatic.aby.pub` 国内镜像 |
 | `local`         | 主题本地 `template/MDUI/static/icons` |
 | `cdn`           | 兼容旧值，等同于 `unpkg`                  |
 | `unpkg`         | `https://unpkg.com`               |
@@ -122,23 +122,30 @@
 | `jsdmirror_cn`  | `https://cdn.jsdmirror.cn`        |
 | `https://…`     | 任意以 `https://` 开头的自定义 CSS 链接      |
 
-未填写（空值）时按 `google` 处理。所有外部 CDN 均固定使用 `material-icons@1.13.14` 的 `iconfont/material-icons.css`，包含与本地一致的 5 种图标字体（Filled、Outlined、Round、Sharp、Two Tone）。
+未填写（空值）时按 `google` 处理，默认请求 `https://gstatic.aby.pub/icon?family=Material+Icons&display=block`（Google Fonts 国内镜像，字体文件同样指向 `gstatic.aby.pub`）。所有外部 CDN 均固定使用 `material-icons@1.13.14` 的 `iconfont/material-icons.css`，包含与本地一致的 5 种图标字体（Filled、Outlined、Round、Sharp、Two Tone）。
 
-本地 `icons/material-icons.css` 始终加载：它负责 `.material-icons` 等类名定义，并在外部字体不可用时兜底，因此图标不会因外网不可达而消失。
+`icons/material-icons-base.css` 始终加载，只提供 `.material-icons` 等类名定义；本地字体 `icons/material-icons.css` 仅在 `mdui_icons=local` 或外部来源重试 10 次仍失败时加载，正常成功时不会请求本地字体，避免重复下载。
 
 外部来源由 `static/icons/icon-font-loader.js` 加载：
 
-- 加载失败会自动重试，最多请求 10 次，第 10 次失败后停止并回退本地字体。
+- 加载失败会自动重试，最多请求 10 次，第 10 次失败后停止并加载本地字体兜底。
 - 加载成功后写入 `localStorage`，后续页面加载直接引用，不再重复探测与重试。
-- `google` 来源会额外探测 `fonts.gstatic.com` 的字体文件：CSS 能加载但字体文件不可用同样视为失败。
+- `google` 来源（Google 官方与 `gstatic.aby.pub` 镜像）会额外探测 CSS 中的字体文件：CSS 能加载但字体文件不可用同样视为失败。
 
 ### 示例
 
-使用 Google Fonts（默认）：
+使用 Google Fonts 镜像（默认）：
 
 ```text
 变量名：mdui_icons
 变量值：google
+```
+
+改用 Google 官方源：
+
+```text
+变量名：mdui_icons
+变量值：https://fonts.googleapis.com/icon?family=Material+Icons&display=block
 ```
 
 使用本地图标字体：
@@ -167,7 +174,7 @@
 - 变量名不区分大小写，Discuz 会统一转换，但建议按本文的小写写法填写。
 - 自定义链接必须以 `https://` 开头；除 `local` 与内置 CDN 值外，其余值都按 `google` 处理。
 - 该变量只影响图标字体，不影响 MDUI 核心资源，请与 `mdui_resource` 分开配置。
-- 默认使用 Google Fonts，需要客户端能访问 `fonts.googleapis.com` 与 `fonts.gstatic.com`；不可达时会在重试 10 次后回退本地字体，图标不会消失。
+- 默认使用 Google Fonts 的 `gstatic.aby.pub` 国内镜像；海外环境如需官方源，可填写 `https://fonts.googleapis.com/icon?family=Material+Icons&display=block`。镜像不可达时会在重试 10 次后回退本地字体，图标不会消失。
 
 ***
 
